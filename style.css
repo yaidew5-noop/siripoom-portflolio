@@ -1,0 +1,223 @@
+body {
+  font-family: "Sarabun", "Tahoma", sans-serif;
+  background: linear-gradient(135deg, #fff5f8 0%, #ffe9f1 50%, #fdf1ff 100%);
+  background-size: 300% 300%;
+  color: #333333;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px 30px;
+  line-height: 1.8;
+  border: 2px solid #f4b6c8;
+  border-radius: 12px;
+  position: relative;
+  overflow-x: hidden;
+  animation: softGlow 18s ease infinite, pageFadeIn 0.9s ease both;
+}
+body.page-leave { animation: pageFadeOut 0.42s ease forwards; }
+
+@keyframes softGlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pageFadeOut {
+  to { opacity: 0; transform: translateY(-16px) scale(0.98); filter: blur(2px); }
+}
+
+/* หัวใจ/ประกายลอยทั่วจอ */
+.floaties { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.floaties span {
+  position: absolute;
+  bottom: -10%;
+  font-size: 22px;
+  opacity: 0;
+  animation: floatUp 11s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(233, 30, 99, 0.25));
+}
+.floaties span::before { content: "✨"; }
+.floaties span:nth-child(odd)::before { content: "💗"; }
+.floaties span:nth-child(3n)::before { content: "🩷"; }
+.floaties span:nth-child(1)  { left: 4%;  font-size: 18px; animation-delay: 0s;  }
+.floaties span:nth-child(2)  { left: 14%; font-size: 24px; animation-delay: 1.4s;}
+.floaties span:nth-child(3)  { left: 24%; font-size: 16px; animation-delay: 2.6s;}
+.floaties span:nth-child(4)  { left: 36%; font-size: 26px; animation-delay: 0.6s;}
+.floaties span:nth-child(5)  { left: 48%; font-size: 18px; animation-delay: 3.3s;}
+.floaties span:nth-child(6)  { left: 60%; font-size: 22px; animation-delay: 1.9s;}
+.floaties span:nth-child(7)  { left: 72%; font-size: 17px; animation-delay: 4.1s;}
+.floaties span:nth-child(8)  { left: 84%; font-size: 25px; animation-delay: 2.2s;}
+.floaties span:nth-child(9)  { left: 92%; font-size: 16px; animation-delay: 3.8s;}
+.floaties span:nth-child(10) { left: 58%; font-size: 20px; animation-delay: 5s;  }
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.9; }
+  50%  { transform: translateY(-55vh) translateX(12px) rotate(10deg); }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(-105vh) translateX(-10px) rotate(-8deg); opacity: 0; }
+}
+body > *:not(.floaties) { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .floaties span, .next-btn, .next-btn .arrow { animation: none !important; }
+}
+
+h1 { color: #c2185b; border-bottom: 3px solid #f48fb1; padding-bottom: 8px; animation: popIn 0.7s ease both; }
+h2 { color: #ad1457; background-color: #fce4ec; padding: 6px 12px; border-left: 6px solid #e91e63; animation: popIn 0.7s ease both; }
+nav {
+  background: linear-gradient(90deg, #c2185b, #e91e63, #c2185b);
+  background-size: 200% 100%;
+  animation: navShimmer 6s linear infinite;
+  padding: 10px; border-radius: 8px; text-align: center; color: #ffffff;
+}
+nav a { color: #ffffff; text-decoration: none; font-weight: bold; padding: 0 8px; transition: color 0.25s ease, text-shadow 0.25s ease; }
+nav a:hover { color: #ffeb3b; text-decoration: underline; text-shadow: 0 0 8px rgba(255, 235, 59, 0.7); }
+@keyframes navShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+a { color: #1565c0; }
+a:hover { color: #e91e63; }
+b, strong { color: #880e4f; }
+i, em { color: #6a1b9a; }
+u { text-decoration-color: #e91e63; }
+mark { background-color: #fff176; color: #333333; padding: 0 4px; border-radius: 3px; }
+hr { border: 0; border-top: 2px dashed #f48fb1; }
+ul li { margin-bottom: 6px; }
+
+.clear { clear: both; }
+.center { text-align: center; }
+
+.banner-img {
+  display: block; width: 100%; height: 200px; object-fit: cover;
+  border-radius: 12px; border: 3px solid #f48fb1;
+  animation: popIn 0.8s ease both;
+}
+
+.profile-center {
+  display: block; width: 150px; height: 150px; object-fit: cover;
+  margin: -60px auto 10px; border: 4px solid #e91e63; border-radius: 50%;
+  background-color: #ffffff; box-shadow: 0 4px 10px rgba(194, 24, 91, 0.3);
+  animation: floatGentle 4.5s ease-in-out infinite, glowPulse 4.5s ease-in-out infinite;
+}
+
+.profile-img {
+  float: right; width: 180px; height: 220px; object-fit: cover;
+  margin: 0 0 15px 20px; border: 4px solid #e91e63; border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(194, 24, 91, 0.3);
+  animation: floatGentle 5s ease-in-out infinite;
+}
+@keyframes floatGentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 4px 10px rgba(194, 24, 91, 0.3); }
+  50%      { box-shadow: 0 4px 22px rgba(233, 30, 99, 0.55); }
+}
+
+.side-img {
+  float: right; width: 200px; height: 140px; object-fit: cover;
+  margin: 5px 0 10px 20px; border: 3px solid #f48fb1; border-radius: 10px;
+}
+
+.gallery { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+.gallery figure { margin: 0; text-align: center; width: 30%; min-width: 150px; animation: popIn 0.7s ease both; }
+.gallery figure:nth-child(2) { animation-delay: 0.12s; }
+.gallery figure:nth-child(3) { animation-delay: 0.24s; }
+.gallery img {
+  width: 100%; height: 160px; object-fit: cover;
+  border: 3px solid #f48fb1; border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gallery img:hover { transform: scale(1.05) rotate(-1deg); box-shadow: 0 6px 16px rgba(233, 30, 99, 0.4); }
+.gallery figcaption { color: #880e4f; font-weight: bold; margin-top: 5px; }
+
+@media (max-width: 500px) {
+  .profile-img, .side-img { float: none; display: block; margin: 0 auto 15px; }
+}
+
+.next-wrap { text-align: center; margin: 28px 0 10px; }
+.next-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 26px; border-radius: 999px;
+  background: linear-gradient(120deg, #f48fb1, #e91e63, #f48fb1);
+  background-size: 220% 100%;
+  color: #ffffff !important; font-weight: bold; text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(233, 30, 99, 0.35);
+  animation: navShimmer 5s linear infinite, nextPulse 2.2s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.next-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 22px rgba(233, 30, 99, 0.55); color: #fff176 !important; }
+.next-btn .arrow { display: inline-block; animation: arrowNudge 1.4s ease-in-out infinite; }
+@keyframes nextPulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(233, 30, 99, 0.35); }
+  50%      { box-shadow: 0 4px 22px rgba(244, 143, 177, 0.65); }
+}
+@keyframes arrowNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+/* ===== เอนามิ อาสะ: แสงยามเช้าฟุ้ง + เกรนฟิล์มนุ่ม ๆ ===== */
+.asa-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 244, 214, 0.55), transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(255, 228, 225, 0.4), transparent 60%);
+  background-size: 180% 180%, 180% 180%;
+  animation: asaDrift 14s ease-in-out infinite;
+}
+.asa-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image:
+    repeating-radial-gradient(circle at 10% 20%, #000 0, transparent 1px, transparent 3px),
+    repeating-radial-gradient(circle at 70% 60%, #000 0, transparent 1px, transparent 2px);
+  background-size: 6px 6px, 4px 4px;
+  mix-blend-mode: overlay;
+}
+
+@keyframes asaDrift {
+  0%, 100% { background-position: 0% 0%, 100% 100%; }
+  50%      { background-position: 20% 15%, 80% 85%; }
+}
+
+/* ภาพดูนุ่มฟุ้งขึ้นนิดเหมือนแสงแดดอ่อน */
+.banner-img, .profile-center, .profile-img, .side-img, .gallery img {
+  filter: brightness(1.04) contrast(0.96) saturate(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asa-glow { animation: none !important; }
+}
+/* ===== ปรับโทนอาสะให้อุ่นขึ้นแบบแดดบ่าย + vignette นุ่ม ๆ ===== */
+.asa-glow {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 236, 196, 0.6), transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(255, 214, 205, 0.45), transparent 60%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(120, 60, 40, 0.12) 100%);
+}
+
+/* ลายลูกไม้จาง ๆ มุมบน-ล่าง ให้ความรู้สึกแบบผ้าลูกไม้ในภาพ */
+.asa-lace {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.1;
+  background-image:
+    radial-gradient(circle, #ad1457 1px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-position: 0 0;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 12%, transparent 88%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 12%, transparent 88%, black 100%);
+}
+
+/* โทนรูปภาพให้อุ่นขึ้นเล็กน้อยแบบแดดบ่าย */
+.banner-img, .profile-center, .profile-img, .side-img, .gallery img {
+  filter: brightness(1.05) contrast(0.95) saturate(1.08) sepia(0.06);
+}

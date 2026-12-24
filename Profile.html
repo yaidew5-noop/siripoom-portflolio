@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติส่วนตัว👍</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floaties" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <nav>
+    <a href="Index.html">หน้าแรก</a> |
+    <a href="Profile.html">ประวัติส่วนตัว</a> |
+    <a href="Education.html">ประวัติการศึกษา</a> |
+    <a href="Experience.html">ประวัติการทำงาน</a>
+  </nav>
+  <hr>
+  <h1>ประวัติส่วนตัว</h1>
+
+  <img src="img/dew.png" alt="รูปโปรไฟล์" class="profile-img">
+
+  <p><b>ชื่อ:</b> นายสิริภูมิ มหาสิงห์</p>
+  <p><strong>วันเดือนปีเกิด:</strong> 2 ธันวาคม 2009</p>
+  <p><u>ที่อยู่:</u> 123 หมู่ 4 ต.สันผีเสื้อ อ.เมือง จ.เชียงใหม่ 10000</p>
+  <p><i>ความสนใจ:</i> <mark>การเขียนโปรแกรม</mark>, ดนตรี, กีฬา</p>
+  <p><em>คติประจำใจ:</em> เงินซื้อได้ทุกอย่าง ใช้ชีวิตตามที่เราต้องการ😘</p>
+
+  <div class="clear"></div>
+  <hr>
+
+  <h2>รูปภาพความสนใจ</h2>
+  <div class="gallery">
+    <figure>
+      <img src="https://i.pinimg.com/736x/bb/4b/65/bb4b65bf2eb4714092cae8340ac47dd3.jpg" alt="การเขียนโปรแกรม">
+      <figcaption>การเขียนโปรแกรม</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.pinimg.com/736x/19/d7/b4/19d7b4de3d40029a9b8af76aeb2388e0.jpg" alt="ดนตรี">
+      <figcaption>ดนตรี</figcaption>
+    </figure>
+    <figure>
+      <img src="https://i.pinimg.com/736x/13/92/dd/1392dd47bbfc362174dbe635a385c184.jpg" alt="กีฬา">
+      <figcaption>กีฬา</figcaption>
+    </figure>
+  </div>
+
+  <div class="next-wrap">
+    <a href="Education.html" class="next-btn">ประวัติการศึกษา <span class="arrow">➜</span></a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('a[href$=".html"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var href = link.getAttribute("href");
+          if (!href || /^https?:\/\//i.test(href)) return;
+          e.preventDefault();
+          document.body.classList.add("page-leave");
+          setTimeout(function () { window.location.href = href; }, 420);
+        });
+      });
+    });
+  </script>
+</body>
+<body>
+  <div class="floaties" aria-hidden="true">...</div>
+  <div class="asa-glow" aria-hidden="true"></div>
+  <nav>...
+</html>

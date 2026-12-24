@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติการศึกษา</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floaties" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <nav>
+    <a href="Index.html">หน้าแรก</a> |
+    <a href="Profile.html">ประวัติส่วนตัว</a> |
+    <a href="Education.html">ประวัติการศึกษา</a> |
+    <a href="Experience.html">ประวัติการทำงาน</a>
+  </nav>
+  <hr>
+  <h1>ประวัติการศึกษา</h1>
+
+  <h2>ระดับมัธยมศึกษา</h2>
+  <img src="https://i.pinimg.com/736x/17/4f/ba/174fba08b085d6d085787d7fed630358.jpg" alt="โรงเรียน" class="side-img">
+  <p><b>โรงเรียน:</b> โรงเรียนหมอนทองวิทยา</p>
+  <p><b>สาขาที่เรียน:</b> วิทย์-คณิต</p>
+  <p><b>ปีที่จบการศึกษา:</b> <mark>2569</mark></p>
+  <div class="clear"></div>
+
+  <h2>ระดับอุดมศึกษา</h2>
+  <img src="https://i.pinimg.com/736x/47/74/b1/4774b19554ecadeae452e7f2f9ba6bd6.jpg" alt="มหาวิทยาลัย" class="side-img">
+  <p><b>มหาวิทยาลัย:</b>มหาวิทยาลัยตี๋น้อย</p>
+  <p><b>สาขาที่เรียน:</b> วิทยาการคอมพิวเตอร์</p>
+  <p><b>ปีที่จบการศึกษา:</b> <i>กำลังศึกษา</i></p>
+  <div class="clear"></div>
+
+  <hr>
+  <p><a href="Index.html">กลับหน้าแรก</a> | <a href="Profile.html">ประวัติส่วนตัว</a> | <a href="Experience.html">ประวัติการทำงาน</a></p>
+
+  <div class="next-wrap">
+    <a href="Experience.html" class="next-btn">ประวัติการทำงาน <span class="arrow">➜</span></a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('a[href$=".html"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var href = link.getAttribute("href");
+          if (!href || /^https?:\/\//i.test(href)) return;
+          e.preventDefault();
+          document.body.classList.add("page-leave");
+          setTimeout(function () { window.location.href = href; }, 420);
+        });
+      });
+    });
+  </script>
+</body>
+<body>
+  <div class="floaties" aria-hidden="true">...</div>
+  <div class="asa-glow" aria-hidden="true"></div>
+  <nav>...
+</html>
